@@ -1,0 +1,18 @@
+# Dependencies and build outputs
+node_modules/
+dist/
+coverage/
+
+# Environment and logs
+.env
+.env.*
+*.log
+
+# OS files
+.DS_Store
+
+# IntelliJ IDEA and JetBrains
+.idea/
+**/.idea/
+*.iml
+out/
