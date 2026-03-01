@@ -1,0 +1,1 @@
+export { swapiApi } from "./endpoints";

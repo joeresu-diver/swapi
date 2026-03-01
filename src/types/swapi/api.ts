@@ -5,6 +5,7 @@ export type SwapiFormat = "json" | "wookiee";
 export interface SwapiListParams {
   search?: string;
   format?: SwapiFormat;
+  page?: number;
 }
 
 export interface SwapiDetailParams {
