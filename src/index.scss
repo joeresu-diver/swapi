@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    font-weight: 400;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+    --button-bg: #0f172a;
+    --button-bg-hover: #1e293b;
+    --button-text: #f8fafc;
+    --focus-ring: rgba(30, 64, 175, 0.35);
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  html.theme-default {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+    --button-bg: #0f172a;
+    --button-bg-hover: #1e293b;
+    --button-text: #f8fafc;
+    --focus-ring: rgba(30, 64, 175, 0.35);
+  }
+
+  html.theme-default.dark {
+    --bg: #020617;
+    --surface: #0b1220;
+    --surface-border: #334155;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --button-bg: #f59e0b;
+    --button-bg-hover: #fbbf24;
+    --button-text: #111827;
+    --focus-ring: rgba(245, 158, 11, 0.35);
+  }
+
+  html.theme-deutan {
+    --bg: #f7fbff;
+    --surface: #ffffff;
+    --surface-border: #b8c6d9;
+    --text: #102a43;
+    --muted: #486581;
+    --button-bg: #2b6cb0;
+    --button-bg-hover: #2c5282;
+    --button-text: #f8fafc;
+    --focus-ring: rgba(59, 130, 246, 0.35);
+  }
+
+  html.theme-deutan.dark {
+    --bg: #0b132b;
+    --surface: #1c2541;
+    --surface-border: #3a506b;
+    --text: #e0e7ff;
+    --muted: #a8b2d1;
+    --button-bg: #5bc0be;
+    --button-bg-hover: #6fffe9;
+    --button-text: #0b132b;
+    --focus-ring: rgba(111, 255, 233, 0.35);
+  }
+
+  html.theme-protan {
+    --bg: #fffaf0;
+    --surface: #ffffff;
+    --surface-border: #d9c5a1;
+    --text: #1f2937;
+    --muted: #4b5563;
+    --button-bg: #1d4ed8;
+    --button-bg-hover: #1e40af;
+    --button-text: #f8fafc;
+    --focus-ring: rgba(37, 99, 235, 0.35);
+  }
+
+  html.theme-protan.dark {
+    --bg: #111827;
+    --surface: #1f2937;
+    --surface-border: #4b5563;
+    --text: #f3f4f6;
+    --muted: #d1d5db;
+    --button-bg: #f59e0b;
+    --button-bg-hover: #fbbf24;
+    --button-text: #111827;
+    --focus-ring: rgba(251, 191, 36, 0.35);
+  }
+}
