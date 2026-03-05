@@ -3,7 +3,8 @@ import type { SwapiDetailParams, SwapiListParams } from "../../../types/swapi/ap
 export function buildListQuery(params: SwapiListParams = {}) {
   return {
     search: params.search?.trim() ? params.search.trim() : undefined,
-    format: params.format === "wookiee" ? "wookiee" : undefined
+    format: params.format === "wookiee" ? "wookiee" : undefined,
+    page: params.page ? params.page : undefined
   };
 }
 

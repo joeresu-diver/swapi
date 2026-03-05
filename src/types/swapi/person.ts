@@ -1,4 +1,9 @@
 import type { ISODateTimeString, ResourceUrl } from "./common";
+import type { Film } from "./film";
+import type { Planet } from "./planet";
+import type { Species } from "./species";
+import type { Starship } from "./starship";
+import type { Vehicle } from "./vehicle";
 
 export interface Person {
   name: string;
@@ -9,11 +14,11 @@ export interface Person {
   height: string;
   mass: string;
   skin_color: string;
-  homeworld: ResourceUrl;
-  films: ResourceUrl[];
-  species: ResourceUrl[];
-  starships: ResourceUrl[];
-  vehicles: ResourceUrl[];
+  homeworld: Planet["url"];
+  films: Film["url"][];
+  species: Species["url"][];
+  starships: Starship["url"][];
+  vehicles: Vehicle["url"][];
   url: ResourceUrl;
   created: ISODateTimeString;
   edited: ISODateTimeString;

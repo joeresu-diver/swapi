@@ -1,4 +1,7 @@
 import type { ISODateTimeString, ResourceUrl } from "./common";
+import type { Film } from "./film";
+import type { Person } from "./person";
+import type { Planet } from "./planet";
 
 export interface Specie {
   name: string;
@@ -10,9 +13,9 @@ export interface Specie {
   hair_colors: string;
   skin_colors: string;
   language: string;
-  homeworld: ResourceUrl;
-  people: ResourceUrl[];
-  films: ResourceUrl[];
+  homeworld: Planet["url"] | null;
+  people: Person["url"][];
+  films: Film["url"][];
   url: ResourceUrl;
   created: ISODateTimeString;
   edited: ISODateTimeString;

@@ -57,3 +57,29 @@ For SSL trust:
 ```
 
 The Nginx container auto-generates a self-signed SSL certificate for `star-wars.localhost` on startup.
+
+## SWAPI API Layer (Prepared)
+
+Typed API helpers are available in:
+
+- `src/api/swapi/endpoints.ts`
+- `src/api/swapi/client.ts`
+
+Main usage:
+
+```ts
+import { swapiApi } from "./src/api/swapi";
+
+await swapiApi.films.list({ search: "hope" });
+await swapiApi.people.list({ search: "luke", format: "wookiee" });
+await swapiApi.people.detail(1, { format: "wookiee" });
+```
+
+Prepared endpoints:
+
+- `GET /films/` (supports `search`, `format=wookiee`)
+- `GET /people/` and `GET /people/:id/`
+- `GET /planets/` and `GET /planets/:id/`
+- `GET /species/` and `GET /species/:id/`
+- `GET /starships/` and `GET /starships/:id/`
+- `GET /vehicles/` and `GET /vehicles/:id/`

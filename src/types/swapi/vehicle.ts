@@ -1,4 +1,6 @@
 import type { ISODateTimeString, ResourceUrl } from "./common";
+import type { Film } from "./film";
+import type { Person } from "./person";
 
 export interface Vehicle {
   name: string;
@@ -12,8 +14,8 @@ export interface Vehicle {
   max_atmosphering_speed: string;
   cargo_capacity: string;
   consumables: string;
-  films: ResourceUrl[];
-  pilots: ResourceUrl[];
+  films: Film["url"][];
+  pilots: Person["url"][];
   url: ResourceUrl;
   created: ISODateTimeString;
   edited: ISODateTimeString;

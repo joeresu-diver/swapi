@@ -3,7 +3,12 @@ import { swapiGet } from "../client";
 import { buildDetailQuery, buildListQuery } from "./utils";
 
 export const people = {
-  list: (params?: SwapiListParams) => swapiGet<PeopleListPayload>("people/", buildListQuery(params)),
+  list: (paramsOrUrl?: SwapiListParams | string) => {
+    if (typeof paramsOrUrl === "string") {
+      return swapiGet<PeopleListPayload>(paramsOrUrl);
+    }
+    return swapiGet<PeopleListPayload>("people/", buildListQuery(paramsOrUrl));
+  },
   detail: (id: string | number, params?: SwapiDetailParams) =>
     swapiGet<PersonPayload>(`people/${id}/`, buildDetailQuery(params))
 };

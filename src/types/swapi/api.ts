@@ -20,7 +20,7 @@ export interface SwapiListResponse<T> {
 }
 
 export type WookieePayload = Record<string, unknown>;
-export type SwapiPayload<T> = T | WookieePayload;
+export type SwapiPayload<T> = T;
 
 export type FilmListPayload = SwapiPayload<SwapiListResponse<Film>>;
 export type PeopleListPayload = SwapiPayload<SwapiListResponse<Person>>;
@@ -29,6 +29,7 @@ export type SpeciesListPayload = SwapiPayload<SwapiListResponse<Specie>>;
 export type StarshipsListPayload = SwapiPayload<SwapiListResponse<Starship>>;
 export type VehiclesListPayload = SwapiPayload<SwapiListResponse<Vehicle>>;
 
+export type FilmPayload = SwapiPayload<Film>;
 export type PersonPayload = SwapiPayload<Person>;
 export type PlanetPayload = SwapiPayload<Planet>;
 export type SpeciePayload = SwapiPayload<Specie>;
