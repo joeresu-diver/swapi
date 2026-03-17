@@ -4,7 +4,7 @@ import { useSwapiDetail } from "../hooks/useSwapiDetail";
 import type { PageProps } from "./PageProps";
 
 function SpecieDetailPage({ navigate, id }: PageProps) {
-  const { data, loading, error } = useSwapiDetail(swapiApi.species.detail, id);
+  const { data, loading, error } = useSwapiDetail(swapiApi.species.detail, id, "specie");
 
   if (loading) {
     return <div className="text-center py-4">Loading species...</div>;

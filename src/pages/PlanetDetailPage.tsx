@@ -4,7 +4,7 @@ import { useSwapiDetail } from "../hooks/useSwapiDetail";
 import type { PageProps } from "./PageProps";
 
 function PlanetDetailPage({ navigate, id }: PageProps) {
-  const { data, loading, error } = useSwapiDetail(swapiApi.planets.detail, id);
+  const { data, loading, error } = useSwapiDetail(swapiApi.planets.detail, id, "planet");
 
   if (loading) {
     return <div className="text-center py-4">Loading planet...</div>;

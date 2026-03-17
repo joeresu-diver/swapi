@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, useRef } from "react";
 import type { SwapiListResponse } from "../types/swapi/api";
+import { useSwapiStore } from "../store/useSwapiStore";
 
 interface UseInfiniteScrollOptions<T> {
   fetcher: (url: string | null) => Promise<SwapiListResponse<T>>;
@@ -8,31 +9,47 @@ interface UseInfiniteScrollOptions<T> {
   keyExtractor?: (item: T) => string | number;
 }
 
+interface CacheEntry<T> {
+  items: T[];
+  nextUrl: string | null;
+}
+
 export function useInfiniteScroll<T>({
   fetcher,
   initialUrl = null,
   triggerIndexFromEnd = 5,
   keyExtractor = (item: any) => item.url
 }: UseInfiniteScrollOptions<T>) {
-  const [items, setItems] = useState<T[]>([]);
+  const { getCache, setCache } = useSwapiStore();
+  const cacheKey = initialUrl ? `infinite-${initialUrl}` : null;
+  const cached = (cacheKey ? getCache(cacheKey) : null) as CacheEntry<T> | null;
+
+  const [items, setItems] = useState<T[]>(cached?.items || []);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<Error | null>(null);
-  const [nextUrl, setNextUrl] = useState<string | null>(initialUrl);
-  const isInitialLoad = useRef(true);
+  const [nextUrl, setNextUrl] = useState<string | null>(cached?.nextUrl !== undefined ? cached.nextUrl : initialUrl);
+  const isInitialLoad = useRef(!cached);
   const isFetchingRef = useRef(false);
   const observerRef = useRef<IntersectionObserver | null>(null);
   const lastRequestId = useRef(0);
 
   // Reset state when initialUrl changes (e.g., search query changed)
   useEffect(() => {
-    setItems([]);
-    setNextUrl(initialUrl);
+    const updatedCache = (cacheKey ? getCache(cacheKey) : null) as CacheEntry<T> | null;
+    if (updatedCache) {
+      setItems(updatedCache.items);
+      setNextUrl(updatedCache.nextUrl);
+      isInitialLoad.current = false;
+    } else {
+      setItems([]);
+      setNextUrl(initialUrl);
+      isInitialLoad.current = true;
+    }
     setLoading(false);
     setError(null);
-    isInitialLoad.current = true;
     isFetchingRef.current = false;
     lastRequestId.current++;
-  }, [initialUrl]);
+  }, [initialUrl, cacheKey, getCache]);
 
   const loadMore = useCallback(async () => {
     if (loading || isFetchingRef.current || (nextUrl === null && !isInitialLoad.current)) return;
@@ -55,7 +72,11 @@ export function useInfiniteScroll<T>({
         const seen = new Set(currentItems.map(keyExtractor));
         const filteredNewItems = newResults.filter(item => !seen.has(keyExtractor(item)));
         
-        return [...currentItems, ...filteredNewItems];
+        const finalItems = [...currentItems, ...filteredNewItems];
+        if (cacheKey) {
+          setCache(cacheKey, { items: finalItems, nextUrl: response.next });
+        }
+        return finalItems;
       });
       
       setNextUrl(response.next);
@@ -69,7 +90,7 @@ export function useInfiniteScroll<T>({
         isFetchingRef.current = false;
       }
     }
-  }, [fetcher, initialUrl, nextUrl, loading, keyExtractor]);
+  }, [fetcher, initialUrl, nextUrl, loading, keyExtractor, cacheKey, setCache]);
 
   // Initial load
   useEffect(() => {

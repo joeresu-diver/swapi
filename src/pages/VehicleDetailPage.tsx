@@ -4,7 +4,7 @@ import { useSwapiDetail } from "../hooks/useSwapiDetail";
 import type { PageProps } from "./PageProps";
 
 function VehicleDetailPage({ navigate, id }: PageProps) {
-  const { data, loading, error } = useSwapiDetail(swapiApi.vehicles.detail, id);
+  const { data, loading, error } = useSwapiDetail(swapiApi.vehicles.detail, id, "vehicle");
 
   if (loading) {
     return <div className="text-center py-4">Loading vehicle...</div>;

@@ -4,7 +4,7 @@ import { useSwapiDetail } from "../hooks/useSwapiDetail";
 import type { PageProps } from "./PageProps";
 
 function FilmDetailPage({ navigate, id }: PageProps) {
-  const { data, loading, error } = useSwapiDetail(swapiApi.films.detail, id);
+  const { data, loading, error } = useSwapiDetail(swapiApi.films.detail, id, "film");
 
   if (loading) {
     return <div className="text-center py-4">Loading film...</div>;

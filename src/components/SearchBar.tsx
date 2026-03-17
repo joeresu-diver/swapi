@@ -1,6 +1,6 @@
 import { Search } from "lucide-react";
-import { useEffect, useState } from "react";
-import { debounce } from "../utils/throttle";
+import { useEffect, useMemo, useState } from "react";
+import { debounce } from "../utils/debounce";
 
 interface SearchBarProps {
   placeholder?: string;
@@ -11,10 +11,12 @@ interface SearchBarProps {
 export function SearchBar({ placeholder = "Search...", onSearch, initialValue = "" }: SearchBarProps) {
   const [value, setValue] = useState(initialValue);
 
-  // Debounce search
-  const debouncedSearch = debounce((query: string) => {
-    onSearch(query);
-  }, 500);
+  // Debounce search with useMemo to keep the function stable
+  const debouncedSearch = useMemo(() => {
+    return debounce((query: string) => {
+      onSearch(query);
+    }, 500);
+  }, [onSearch]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const nextValue = e.target.value;
